@@ -27,6 +27,8 @@ This lesson packages a small Flask web application into a reproducible image.
 ## Build and run
 
 ```bash
+docker build --tag my-app:latest .
+docker run --detach --publish 5000:5000 --name my-app my-app:latest
 ```
 
 Open <http://localhost:5000> or run `curl http://localhost:5000`.
@@ -43,6 +45,8 @@ Open <http://localhost:5000> or run `curl http://localhost:5000`.
 View logs and metadata:
 
 ```bash
+docker logs my-app
+docker inspect my-app --format '{{json .Config.ExposedPorts}}'
 ```
 
 ## Expected result
@@ -58,6 +62,8 @@ The endpoint returns JSON containing `Hello from a Dockerized Flask app!`.
 ## Cleanup
 
 ```bash
+docker rm --force my-app
+docker image rm my-app:latest
 ```
 
 ## Summary

@@ -1,6 +1,6 @@
 # Docker Architecture Notes
 
-The accompanying PNG is a visual reference for the main Docker components.
+The accompanying PNG, [`Docker architecture.png`](Docker%20architecture.png), is a visual reference for the main Docker components and is embedded in the root README.
 
 - The Docker CLI sends commands to Docker Engine through the local Unix socket `/var/run/docker.sock` on Linux.
 - A remote Docker client can use the Engine API over TCP. Port `2375` is conventionally unencrypted and must never be exposed publicly; use TLS on port `2376` or a protected SSH tunnel instead.

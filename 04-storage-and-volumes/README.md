@@ -22,6 +22,10 @@ Container files are written to a disposable writable layer by default. Named vol
 ## Disposable writable layer
 
 ```bash
+docker run --name temporary-writer alpine:3.20 sh -c 'echo "lost data" > /data.txt && cat /data.txt'
+docker rm temporary-writer
+docker run --name temporary-reader alpine:3.20 sh -c 'test ! -f /data.txt && echo "data is gone"'
+docker rm temporary-reader
 ```
 
 Each container gets a writable layer that is removed with the container.
@@ -29,6 +33,13 @@ Each container gets a writable layer that is removed with the container.
 ## Named volume example
 
 ```bash
+docker volume create app-data
+docker volume ls
+docker volume inspect app-data
+docker run --name volume-writer --mount source=app-data,target=/data alpine:3.20 sh -c 'echo "persistent data" > /data/message.txt'
+docker rm volume-writer
+docker run --name volume-reader --mount source=app-data,target=/data alpine:3.20 cat /data/message.txt
+docker rm volume-reader
 ```
 
 ## Storage choices
@@ -50,6 +61,8 @@ The first reader prints `data is gone`; the volume reader prints `persistent dat
 ## Cleanup
 
 ```bash
+docker volume rm app-data
+docker image rm alpine:3.20
 ```
 
 ## Summary

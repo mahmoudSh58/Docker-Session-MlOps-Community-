@@ -27,6 +27,10 @@ Compose describes and runs the Flask application and Redis database as one small
 ## Run the stack
 
 ```bash
+docker compose config
+docker compose up --detach --build
+docker compose ps
+docker compose logs --follow app
 ```
 
 Open <http://localhost:5000> several times. The `visits` value increases because Redis stores the counter.
@@ -54,7 +58,8 @@ Open <http://localhost:5000> several times. The `visits` value increases because
 ## Cleanup
 
 ```bash
-docker compose down -v  # Also delete the Redis named volume and its data.
+docker compose down
+docker compose down --volumes  # Also delete the Redis named volume and its data.
 ```
 
 ## Summary

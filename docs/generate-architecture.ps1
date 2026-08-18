@@ -84,7 +84,7 @@ Arrow 540 978 1080 978
 Text 'TCP port 2375 (insecure; protect or use TLS)' 620 925 $fontSmall $brushGray
 Box 1080 945 340 65 'Docker Engine API' $lightTeal $font
 
-$path = Join-Path $PSScriptRoot 'docker-architecture.png'
+$path = Join-Path $PSScriptRoot 'Docker architecture.png'
 $bitmap.Save($path, [System.Drawing.Imaging.ImageFormat]::Png)
 $graphics.Dispose()
 $bitmap.Dispose()

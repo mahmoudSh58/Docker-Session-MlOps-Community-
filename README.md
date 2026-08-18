@@ -37,23 +37,34 @@ Start with the [Linux installation guide](docs/docker-installation-linux.md), [W
 Verify Docker:
 
 ```bash
+docker --version
+docker compose version
+docker run --rm hello-world
 ```
 
 Run the Flask lesson:
 
 ```bash
 cd 05-writing-dockerfile
+docker build -t my-app:latest .
+docker run -d --name my-app -p 5000:5000 my-app:latest
+curl http://localhost:5000
 ```
 
 Open <http://localhost:5000>, then clean up:
 
 ```bash
+docker rm -f my-app
+docker image rm my-app:latest
 ```
 
 Run the multi-container lesson:
 
 ```bash
 cd 06-docker-compose
+docker compose up -d --build
+docker compose ps
+curl http://localhost:5000
 ```
 
 Open <http://localhost:5000> and tear it down with `docker compose down -v`.
@@ -62,7 +73,9 @@ Open <http://localhost:5000> and tear it down with `docker compose down -v`.
 
 The diagram shows how the CLI reaches the engine locally through `/var/run/docker.sock`, how a remote client can connect over TCP port `2375`, and how Docker Engine delegates container execution through containerd and runc.
 
-![Docker architecture](docs/docker-architecture.png)
+![Docker architecture diagram: CLI, Docker Engine, containerd, runc, images, containers, and registry](docs/Docker%20architecture.png)
+
+The source diagram is available at [`docs/Docker architecture.png`](docs/Docker%20architecture.png), so it is rendered automatically when this repository is viewed on GitHub.
 
 See the [architecture notes](docs/docker-architecture.md) for security context around the Docker socket and unencrypted TCP port.
 

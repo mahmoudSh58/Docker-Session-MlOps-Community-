@@ -22,11 +22,18 @@ An image is an immutable, layered package containing filesystem content and meta
 ## Walkthrough
 
 ```bash
+docker pull nginx:stable-alpine
+docker images nginx
+docker run --name my-nginx -p 8080:80 nginx:stable-alpine
 ```
 
 The last command occupies the terminal. Press `Ctrl+C`, then run detached mode:
 
 ```bash
+docker rm my-nginx
+docker run -d --name my-nginx -p 8080:80 nginx:stable-alpine
+docker ps
+docker ps -a
 ```
 
 Open <http://localhost:8080>. The host port `8080` forwards to Nginx's container port `80`.
@@ -34,6 +41,7 @@ Open <http://localhost:8080>. The host port `8080` forwards to Nginx's container
 Execute a command inside the running container:
 
 ```bash
+docker exec -it my-nginx sh
 nginx -v
 exit
 ```
@@ -41,6 +49,12 @@ exit
 Manage its lifecycle:
 
 ```bash
+docker stop my-nginx
+docker start my-nginx
+docker logs my-nginx
+docker stop my-nginx
+docker rm my-nginx
+docker image rm nginx:stable-alpine
 ```
 
 ## Expected result
@@ -56,6 +70,8 @@ The browser shows the Nginx welcome page. `docker ps` shows `my-nginx` while it 
 ## Cleanup
 
 ```bash
+docker rm -f my-nginx 2>/dev/null || true
+docker image rm nginx:stable-alpine 2>/dev/null || true
 ```
 
 ## Summary

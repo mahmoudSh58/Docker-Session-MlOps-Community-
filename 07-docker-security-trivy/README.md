@@ -29,21 +29,26 @@
 Use the current instructions at [aquasecurity.github.io/trivy](https://aquasecurity.github.io/trivy/latest/getting-started/installation/). Common options:
 
 ```bash
-# Ubuntu (official repository instructions are preferred for production)
-
-# Homebrew
+# macOS or Linux with Homebrew
+brew install trivy
 ```
 
-On Windows, install the Windows binary or use `winget install AquaSecurity.Trivy`, then open a new terminal.
+On Ubuntu, follow Trivy's official repository instructions rather than relying on an Ubuntu package that may be outdated. On Windows, use the Windows binary or run `winget install AquaSecurity.Trivy`, then open a new terminal.
 
 Verify:
 
 ```bash
+trivy --version
 ```
 
 ## Build and scan
 
 ```bash
+docker build --tag docker-security-demo:latest .
+trivy image docker-security-demo:latest
+trivy image --severity HIGH,CRITICAL docker-security-demo:latest
+trivy image --scanners vuln docker-security-demo:latest
+```
 
 The scan downloads a vulnerability database on first run. Do not treat a scanner's zero-result output as proof of absolute security; keep images patched and use multiple controls.
 
@@ -54,6 +59,7 @@ Rows normally contain a vulnerability ID such as `CVE-...`, the package name, in
 For CI-style failure on high or critical findings:
 
 ```bash
+trivy image --exit-code 1 --severity HIGH,CRITICAL docker-security-demo:latest
 ```
 
 ## Expected result
@@ -69,6 +75,9 @@ Trivy prints a table grouped by target and package type. Results vary as the bas
 ## Cleanup
 
 ```bash
+docker image rm docker-security-demo:latest
+trivy clean --all
+```
 
 ## Summary
 

@@ -32,9 +32,14 @@ Containers need networks to communicate with one another and with the outside wo
 ## Build and run
 
 ```bash
+docker build -t docker-network-demo:latest .
+docker network create app-network
+docker network ls
+docker run -d --name database --network app-network redis:7-alpine
+docker run -d --name application --network app-network -p 8081:8080 docker-network-demo:latest
 ```
 
-The application resolves `database` through Docker's embedded DNS and checks Redis with `redis-cli`.
+The application resolves `database` through Docker's embedded DNS and checks that Redis accepts TCP connections.
 
 ```bash
 curl http://localhost:8081
@@ -55,6 +60,10 @@ The response reports `Redis is reachable at database:6379`. The network inspecti
 ## Cleanup
 
 ```bash
+docker rm -f application database
+docker image rm docker-network-demo:latest
+docker image rm redis:7-alpine
+docker network rm app-network
 ```
 
 ## Summary
